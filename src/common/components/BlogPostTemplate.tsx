@@ -18,9 +18,18 @@ type Props = {
   mainImageBlurDataURL?: string;
   crumbs: Crumbs;
   asideProps: AsideProps;
+  titleElement?: 'h1' | 'h3';
+  showIntroduction?: boolean;
 };
 
-export const BlogPostTemplate = ({ data, mainImageBlurDataURL, crumbs, asideProps }: Props) => {
+export const BlogPostTemplate = ({
+  data,
+  mainImageBlurDataURL,
+  crumbs,
+  asideProps,
+  titleElement,
+  showIntroduction = true,
+}: Props) => {
   const { title, introduction, slug, mainImage, content, gallery } = data;
   const mainImageSrc = buildUrl(mainImage?.fields.file.url);
   const router = useRouter();
@@ -49,13 +58,16 @@ export const BlogPostTemplate = ({ data, mainImageBlurDataURL, crumbs, asideProp
   return (
     <PageTemplate
       title={title || ''}
+      titleElement={titleElement}
       crumbs={crumbs}
       nextSeoProps={nextSeoProps}
       asideProps={asideProps}
     >
-      <Typography variant="subtitle1" itemProp="description" sx={{ pb: 2 }}>
-        {introduction}
-      </Typography>
+      {showIntroduction && (
+        <Typography variant="subtitle1" itemProp="description" sx={{ pb: 2 }}>
+          {introduction}
+        </Typography>
+      )}
 
       {mainImageSrc && (
         <Box

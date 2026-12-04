@@ -5,6 +5,15 @@ const withPWA = require('@ducanh2912/next-pwa').default;
 const nextConfig = {
   reactStrictMode: true,
   agentRules: false,
+  async redirects() {
+    return [
+      {
+        source: '/uslugi/powloki-ochronne',
+        destination: '/uslugi/zabezpieczenie-lakieru',
+        permanent: true,
+      },
+    ];
+  },
   images: {
     minimumCacheTTL: 3600,
     remotePatterns: [{ protocol: 'https', hostname: 'images.ctfassets.net' }],

@@ -8,12 +8,19 @@ import { BlogPostTemplate } from 'src/common/components/BlogPostTemplate';
 import { buildUrl } from 'src/lib/contentful/utils';
 import { AsideProps } from 'src/common/components/AsideMenu';
 
+const servicesWithMetaOnlyIntroduction = new Set([
+  'powloki-ochronne',
+  'zabezpieczenie-lakieru',
+  'usuwanie-wgniecen-pdr',
+]);
+
 export const ServicePage: NextPage<InferGetStaticPropsType<typeof getStaticProps>> = ({
   service,
   mainImageBlurDataURL,
   asideProps,
 }) => {
   const crumbs = [{ name: 'Usługi', href: '/#uslugi' }, { name: service.title || '' }];
+  const useMetaOnlyIntroduction = servicesWithMetaOnlyIntroduction.has(service.slug);
 
   return (
     <BlogPostTemplate
@@ -21,6 +28,8 @@ export const ServicePage: NextPage<InferGetStaticPropsType<typeof getStaticProps
       mainImageBlurDataURL={mainImageBlurDataURL}
       crumbs={crumbs}
       asideProps={asideProps}
+      titleElement={useMetaOnlyIntroduction ? 'h1' : undefined}
+      showIntroduction={!useMetaOnlyIntroduction}
     />
   );
 };
@@ -50,7 +59,7 @@ export const getStaticProps: GetStaticProps<Props, { slug: string }> = async (co
       return {
         slug,
         title: title || '',
-        description: introduction || '',
+        description: servicesWithMetaOnlyIntroduction.has(slug) ? '' : introduction || '',
         imgSrc: buildUrl(mainImage?.fields.file.url) || '',
       };
     }),

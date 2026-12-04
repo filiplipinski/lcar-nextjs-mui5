@@ -9,12 +9,20 @@ import { AsideMenu, AsideProps } from './AsideMenu';
 type Props = {
   children: ReactNode;
   title?: string;
+  titleElement?: 'h1' | 'h3';
   nextSeoProps?: NextSeoProps;
   asideProps?: AsideProps;
   crumbs?: Crumbs;
 };
 
-export const PageTemplate = ({ title, nextSeoProps, asideProps, crumbs, children }: Props) => {
+export const PageTemplate = ({
+  title,
+  titleElement = 'h3',
+  nextSeoProps,
+  asideProps,
+  crumbs,
+  children,
+}: Props) => {
   return (
     <Container sx={{ pt: `${navigationHeight}px`, mb: 6, mt: 4 }} maxWidth="xl">
       <Grid container spacing={4}>
@@ -35,7 +43,20 @@ export const PageTemplate = ({ title, nextSeoProps, asideProps, crumbs, children
             {crumbs && <Breadcrumbs crumbs={crumbs} />}
 
             {title && (
-              <Typography variant="h3" itemProp="name headline" sx={{ pb: 2 }}>
+              <Typography
+                component={titleElement}
+                variant="h3"
+                itemProp="name headline"
+                sx={(theme) => ({
+                  pb: 2,
+                  ...(titleElement === 'h1' && {
+                    [theme.breakpoints.down('sm')]: {
+                      fontSize: '1.5rem',
+                      overflowWrap: 'anywhere',
+                    },
+                  }),
+                })}
+              >
                 {title}
               </Typography>
             )}
