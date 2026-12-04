@@ -186,8 +186,8 @@ export const offersData: Offer[] = [
     iconSrc: '/icons/services/korekta-lakieru.png',
   },
   {
-    slug: 'powloki-ochronne',
-    title: 'Powłoki ochronne',
+    slug: 'zabezpieczenie-lakieru',
+    title: 'Zabezpieczenie lakieru',
     imgSrc: '/img/services/powloki-ochronne.jpg',
     iconSrc: '/icons/services/powloki-ochronne.png',
   },
