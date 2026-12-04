@@ -1,4 +1,5 @@
 import type { NextPage, GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from 'next';
+import Head from 'next/head';
 import { getPlaiceholder } from 'plaiceholder';
 
 import { getAllServices, getService, getServiceSlugs } from 'src/lib/contentful/api';
@@ -7,6 +8,10 @@ import { Service } from 'src/lib/contentful/types';
 import { BlogPostTemplate } from 'src/common/components/BlogPostTemplate';
 import { buildUrl } from 'src/lib/contentful/utils';
 import { AsideProps } from 'src/common/components/AsideMenu';
+import serviceMetaTitles from 'src/service-meta-titles.json';
+
+const useLocalServiceMetaTitles = true;
+const metaTitles: Partial<Record<string, string>> = serviceMetaTitles;
 
 const servicesWithMetaOnlyIntroduction = new Set([
   'powloki-ochronne',
@@ -18,19 +23,27 @@ export const ServicePage: NextPage<InferGetStaticPropsType<typeof getStaticProps
   service,
   mainImageBlurDataURL,
   asideProps,
+  metaTitle,
 }) => {
   const crumbs = [{ name: 'Usługi', href: '/#uslugi' }, { name: service.title || '' }];
   const useMetaOnlyIntroduction = servicesWithMetaOnlyIntroduction.has(service.slug);
 
   return (
-    <BlogPostTemplate
-      data={service}
-      mainImageBlurDataURL={mainImageBlurDataURL}
-      crumbs={crumbs}
-      asideProps={asideProps}
-      titleElement={useMetaOnlyIntroduction ? 'h1' : undefined}
-      showIntroduction={!useMetaOnlyIntroduction}
-    />
+    <>
+      <BlogPostTemplate
+        data={service}
+        mainImageBlurDataURL={mainImageBlurDataURL}
+        crumbs={crumbs}
+        asideProps={asideProps}
+        titleElement={useMetaOnlyIntroduction ? 'h1' : undefined}
+        showIntroduction={!useMetaOnlyIntroduction}
+      />
+      {metaTitle && (
+        <Head>
+          <title>{metaTitle}</title>
+        </Head>
+      )}
+    </>
   );
 };
 
@@ -38,6 +51,7 @@ type Props = {
   service: Service;
   mainImageBlurDataURL?: string;
   asideProps: AsideProps;
+  metaTitle: string | null;
 };
 
 export const getStaticProps: GetStaticProps<Props, { slug: string }> = async (context) => {
@@ -77,8 +91,11 @@ export const getStaticProps: GetStaticProps<Props, { slug: string }> = async (co
     console.error('error in index.tsx -> getStaticProps', err);
   }
 
+  const configuredTitle = useLocalServiceMetaTitles ? metaTitles[slug] : undefined;
+  const metaTitle = typeof configuredTitle === 'string' ? configuredTitle.trim() || null : null;
+
   return {
-    props: { service, mainImageBlurDataURL, asideProps },
+    props: { service, mainImageBlurDataURL, asideProps, metaTitle },
     revalidate: 60, // re-generate the page every 1min
   };
 };
