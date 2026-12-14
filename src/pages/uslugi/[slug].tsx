@@ -18,6 +18,18 @@ const servicesWithMetaOnlyIntroduction = new Set([
   'zabezpieczenie-lakieru',
   'usuwanie-wgniecen-pdr',
 ]);
+const servicesWithH1 = new Set([
+  ...servicesWithMetaOnlyIntroduction,
+  'korekta-lakieru',
+  'detailing-wnetrza',
+]);
+
+const metaDescriptions = new Map([
+  [
+    'korekta-lakieru',
+    'Oferujemy korektę lakieru, usuwanie rys i hologramów oraz naprawę odprysków. Sprawdź usługi polerowania samochodu w Radomiu!',
+  ],
+]);
 
 export const ServicePage: NextPage<InferGetStaticPropsType<typeof getStaticProps>> = ({
   service,
@@ -27,6 +39,7 @@ export const ServicePage: NextPage<InferGetStaticPropsType<typeof getStaticProps
 }) => {
   const crumbs = [{ name: 'Usługi', href: '/#uslugi' }, { name: service.title || '' }];
   const useMetaOnlyIntroduction = servicesWithMetaOnlyIntroduction.has(service.slug);
+  const metaDescription = metaDescriptions.get(service.slug);
 
   return (
     <>
@@ -35,12 +48,15 @@ export const ServicePage: NextPage<InferGetStaticPropsType<typeof getStaticProps
         mainImageBlurDataURL={mainImageBlurDataURL}
         crumbs={crumbs}
         asideProps={asideProps}
-        titleElement={useMetaOnlyIntroduction ? 'h1' : undefined}
+        titleElement={servicesWithH1.has(service.slug) ? 'h1' : undefined}
         showIntroduction={!useMetaOnlyIntroduction}
       />
-      {metaTitle && (
+      {(metaTitle || metaDescription) && (
         <Head>
-          <title>{metaTitle}</title>
+          {metaTitle && <title>{metaTitle}</title>}
+          {metaDescription && (
+            <meta key="description" name="description" content={metaDescription} />
+          )}
         </Head>
       )}
     </>
