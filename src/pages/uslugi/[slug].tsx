@@ -29,6 +29,10 @@ const metaDescriptions = new Map([
     'korekta-lakieru',
     'Oferujemy korektę lakieru, usuwanie rys i hologramów oraz naprawę odprysków. Sprawdź usługi polerowania samochodu w Radomiu!',
   ],
+  [
+    'detailing-wnetrza',
+    'Detailing wnętrza samochodu w Radomiu. Pranie tapicerki, czyszczenie i konserwacja skóry, pielęgnacja plastików oraz dywaników samochodowych.',
+  ],
 ]);
 
 export const ServicePage: NextPage<InferGetStaticPropsType<typeof getStaticProps>> = ({
