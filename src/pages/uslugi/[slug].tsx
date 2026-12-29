@@ -18,8 +18,13 @@ const servicesWithMetaOnlyIntroduction = new Set([
   'zabezpieczenie-lakieru',
   'usuwanie-wgniecen-pdr',
 ]);
-const servicesWithH1 = new Set([
+const servicesWithoutPageIntroduction = new Set([
   ...servicesWithMetaOnlyIntroduction,
+  'uslugi-tapicerskie',
+  'myjnia-parowa',
+]);
+const servicesWithH1 = new Set([
+  ...servicesWithoutPageIntroduction,
   'korekta-lakieru',
   'detailing-wnetrza',
 ]);
@@ -42,7 +47,6 @@ export const ServicePage: NextPage<InferGetStaticPropsType<typeof getStaticProps
   metaTitle,
 }) => {
   const crumbs = [{ name: 'Usługi', href: '/#uslugi' }, { name: service.title || '' }];
-  const useMetaOnlyIntroduction = servicesWithMetaOnlyIntroduction.has(service.slug);
   const metaDescription = metaDescriptions.get(service.slug);
 
   return (
@@ -53,7 +57,7 @@ export const ServicePage: NextPage<InferGetStaticPropsType<typeof getStaticProps
         crumbs={crumbs}
         asideProps={asideProps}
         titleElement={servicesWithH1.has(service.slug) ? 'h1' : undefined}
-        showIntroduction={!useMetaOnlyIntroduction}
+        showIntroduction={!servicesWithoutPageIntroduction.has(service.slug)}
       />
       {(metaTitle || metaDescription) && (
         <Head>
