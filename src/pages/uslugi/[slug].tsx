@@ -22,6 +22,8 @@ const servicesWithH1 = new Set([
   ...servicesWithMetaOnlyIntroduction,
   'korekta-lakieru',
   'detailing-wnetrza',
+  'uslugi-tapicerskie',
+  'myjnia-parowa',
 ]);
 
 const metaDescriptions = new Map([
